@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guest &amp; Table Seating Studio — Aven Digital PH</title>
+    <meta
+      name="description"
+      content="Minimalist white studio web app for wedding guest lists, visual round & long table seating arrangements, drag-and-drop seating, and reception check-in."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <!-- ================================================================
+         TOP STUDIO BAR
+    ================================================================ -->
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <div class="topbar__left">
+          <a id="mainWebsiteLink" href="#" class="brand-back" title="Back to Aven Digital PH">
+            <span class="brand-emblem">A</span>
+            <span class="brand-text">
+              <strong>AVEN DIGITAL PH</strong>
+              <small>Seating Studio</small>
+            </span>
+          </a>
+        </div>
+
+        <!-- 2 Primary Workspace Tabs -->
+        <nav class="tab-switcher" role="tablist" aria-label="Seating Workspace Tabs">
+          <button
+            type="button"
+            role="tab"
+            id="tabBtnGuests"
+            class="tab-btn"
+            aria-selected="false"
+            data-tab="guests"
+          >
+            Guest List
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tabBtnTables"
+            class="tab-btn is-active"
+            aria-selected="true"
+            data-tab="tables"
+          >
+            Table Arrangement
+          </button>
+        </nav>
+
+        <div class="topbar__right">
+          <span id="syncStatusPill" class="sync-pill">Demo Mode</span>
+          <button type="button" id="toggleFinderBtn" class="btn btn--outline btn--sm">
+            Reception Guest Finder
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================================================================
+         PLANNER WORKSPACE (KPIs + 2 TABS)
+    ================================================================ -->
+    <main id="plannerWorkspace" class="workspace-main">
+      <div class="container">
+        <!-- Event Heading Strip -->
+        <section class="event-banner">
+          <div>
+            <h1 id="eventTitle" class="event-title">Juan &amp; Maria — Reception Seating Plan</h1>
+            <p id="eventSubtitle" class="event-sub">The Glass Garden, Pasig · June 15, 2027</p>
+          </div>
+          <div class="event-banner__actions">
+            <a id="bannerMainWebsiteLink" href="#" class="btn btn--outline btn--sm">
+              &larr; Main Website
+            </a>
+            <a id="bannerOtherDemosLink" href="#" class="btn btn--outline btn--sm">
+              Wedding Demos
+            </a>
+            <a id="openSheetLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">
+              Google Sheet &nearr;
+            </a>
+            <button type="button" id="resetDemoBtn" class="btn btn--ghost btn--sm" title="Reset sample seating data">
+              Reset Demo
+            </button>
+          </div>
+        </section>
+
+        <!-- KPI / SIMPLE METRICS BAR -->
+        <section class="kpi-grid" aria-label="Seating Metrics">
+          <article class="kpi-card">
+            <span class="kpi-card__label">Total Guests</span>
+            <strong id="kpiTotalGuests" class="kpi-card__value">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-card__label">Seated</span>
+            <strong id="kpiSeated" class="kpi-card__value kpi-card__value--gold">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-card__label">Unassigned</span>
+            <strong id="kpiUnassigned" class="kpi-card__value">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-card__label">Total Tables</span>
+            <strong id="kpiTables" class="kpi-card__value">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-card__label">Seats Filled</span>
+            <div class="kpi-progress-row">
+              <strong id="kpiFillRate" class="kpi-card__value">0%</strong>
+              <span id="kpiCapacityText" class="kpi-card__sub">0 / 0 seats</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- ============================================================
+             TAB 1: GUEST LIST TAB
+        ============================================================ -->
+        <section id="tabPanelGuests" class="tab-panel" hidden>
+          <div class="rsvp-sync-note">
+            <span class="rsvp-sync-note__dot" aria-hidden="true"></span>
+            <p>
+              <strong>Auto-Synced with Wedding Invitation RSVP:</strong> For booked clients, every confirmed RSVP &amp; companion name submitted on the wedding invitation flows automatically into this Guest List via Google Sheets.
+            </p>
+          </div>
+
+          <div class="panel-toolbar">
+            <div class="toolbar-search">
+              <input
+                id="guestSearchInput"
+                type="search"
+                class="input"
+                placeholder="Search guest name, group, or note..."
+                aria-label="Search guests"
+              />
+              <select id="guestFilterSelect" class="input input--select" aria-label="Filter guests">
+                <option value="ALL">All Guests</option>
+                <option value="SEATED">Seated Only</option>
+                <option value="UNASSIGNED">Unassigned Only</option>
+                <option value="CONFIRMED">RSVP Confirmed</option>
+                <option value="PENDING">RSVP Pending</option>
+              </select>
+            </div>
+            <button type="button" id="openAddGuestBtn" class="btn btn--primary">
+              + Add Guest
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="guest-table">
+              <thead>
+                <tr>
+                  <th>Guest Name</th>
+                  <th>Group / Side</th>
+                  <th>RSVP</th>
+                  <th>Assigned Table</th>
+                  <th>Dietary / Note</th>
+                  <th style="text-align: right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="guestTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             TAB 2: TABLE ARRANGEMENT TAB (VISUAL FLOOR + DRAG & DROP)
+        ============================================================ -->
+        <section id="tabPanelTables" class="tab-panel">
+          <!-- Mobile Tap-to-Assign Active Banner -->
+          <div id="tapAssignBanner" class="tap-banner" hidden>
+            <span>
+              Selected: <strong id="tapAssignName"></strong> — tap any table below to seat them.
+            </span>
+            <button type="button" id="cancelTapAssignBtn" class="btn btn--ghost btn--xs">Cancel</button>
+          </div>
+
+          <div class="arrangement-layout">
+            <!-- Left Panel: Unassigned Guest Names (Draggable) -->
+            <aside class="guest-dock">
+              <div class="guest-dock__head">
+                <div>
+                  <h2>Unassigned Guests</h2>
+                  <p class="dock-hint">Drag onto a table (or tap to assign)</p>
+                </div>
+                <span id="unassignedBadge" class="count-pill">0</span>
+              </div>
+
+              <input
+                id="dockSearchInput"
+                type="search"
+                class="input input--sm"
+                placeholder="Filter unassigned..."
+                aria-label="Filter unassigned guests"
+              />
+
+              <div id="unassignedGuestList" class="guest-dock__list"></div>
+
+              <button type="button" id="dockAddGuestBtn" class="btn btn--outline btn--sm btn--full">
+                + Quick Add Guest
+              </button>
+            </aside>
+
+            <!-- Right Panel: Visual Floor Layout -->
+            <div class="venue-floor">
+              <div class="venue-floor__bar">
+                <div class="stage-banner">Couple’s Backdrop &amp; Stage</div>
+                <button type="button" id="openAddTableBtn" class="btn btn--gold btn--sm">
+                  + Add Table
+                </button>
+              </div>
+
+              <div id="tablesVisualGrid" class="tables-visual-grid"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ================================================================
+         RECEPTION GUEST FINDER VIEW (KIOSK CHECK-IN MODE)
+    ================================================================ -->
+    <section id="receptionFinderView" class="finder-view" hidden>
+      <div class="finder-card">
+        <span class="finder-eyebrow">Welcome to the Reception</span>
+        <h2 id="finderTitle" class="finder-title">Find Your Seat</h2>
+        <p class="finder-sub">
+          Type your name below to instantly reveal your table assignment.
+        </p>
+
+        <input
+          id="finderSearchInput"
+          type="search"
+          class="input input--lg"
+          placeholder="Enter your first or last name..."
+          autocomplete="off"
+        />
+
+        <div id="finderResults" class="finder-results"></div>
+
+        <button type="button" id="exitFinderBtn" class="btn btn--ghost btn--sm" style="margin-top: 1.5rem">
+          &larr; Back to Planner Workspace
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         MODAL: ADD / EDIT GUEST
+    ================================================================ -->
+    <div id="guestModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="guestModalTitle" hidden>
+      <div class="modal-card">
+        <button type="button" class="icon-close-btn" data-close-modal="guestModal" aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 3L13 13M13 3L3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <h3 id="guestModalTitle" class="modal-title">Add Guest</h3>
+        <form id="guestForm" class="form-stack">
+          <input type="hidden" id="editGuestId" />
+          <div class="form-field">
+            <label class="form-label" for="guestNameInput">Full Name *</label>
+            <input id="guestNameInput" type="text" class="input" placeholder="e.g., Maria Clara Santos" required />
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label" for="guestGroupInput">Group / Side</label>
+              <select id="guestGroupInput" class="input">
+                <option value="Bride's Family">Bride's Family</option>
+                <option value="Groom's Family">Groom's Family</option>
+                <option value="Principal Sponsors">Principal Sponsors</option>
+                <option value="Secondary Sponsors">Secondary Sponsors</option>
+                <option value="Entourage">Entourage</option>
+                <option value="Friends">Friends</option>
+                <option value="VIP / Colleagues">VIP / Colleagues</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="guestRsvpInput">RSVP Status</label>
+              <select id="guestRsvpInput" class="input">
+                <option value="CONFIRMED">Confirmed</option>
+                <option value="PENDING">Pending</option>
+                <option value="DECLINED">Declined</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label" for="guestTableSelect">Assign Table (Optional)</label>
+              <select id="guestTableSelect" class="input"></select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="guestNoteInput">Dietary / Role Note</label>
+              <input id="guestNoteInput" type="text" class="input" placeholder="e.g., No pork, Best Man" />
+            </div>
+          </div>
+          <button type="submit" id="saveGuestBtn" class="btn btn--primary btn--full">Save Guest</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         MODAL: ADD TABLE (ROUND OR LONG)
+    ================================================================ -->
+    <div id="tableModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tableModalTitle" hidden>
+      <div class="modal-card">
+        <button type="button" class="icon-close-btn" data-close-modal="tableModal" aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 3L13 13M13 3L3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <h3 id="tableModalTitle" class="modal-title">Add Table</h3>
+        <form id="tableForm" class="form-stack">
+          <div class="form-field">
+            <label class="form-label" for="tableNameInput">Table Name *</label>
+            <input id="tableNameInput" type="text" class="input" placeholder="e.g., Table 4 — College Friends" required />
+          </div>
+
+          <div class="form-field">
+            <span class="form-label">Table Shape *</span>
+            <input type="hidden" id="tableShapeInput" value="ROUND" />
+            <div class="shape-picker">
+              <button type="button" class="shape-option is-selected" data-shape="ROUND">
+                <span class="shape-preview shape-preview--round" aria-hidden="true"></span>
+                <strong>Round Table</strong>
+                <small>Classic banquet circle</small>
+              </button>
+              <button type="button" class="shape-option" data-shape="LONG">
+                <span class="shape-preview shape-preview--long" aria-hidden="true"></span>
+                <strong>Long Table</strong>
+                <small>Presidential / rectangular</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="tableCapacityInput">Seat Capacity</label>
+            <select id="tableCapacityInput" class="input">
+              <option value="6">6 Seats</option>
+              <option value="8" selected>8 Seats</option>
+              <option value="10">10 Seats</option>
+              <option value="12">12 Seats</option>
+              <option value="16">16 Seats (Long VIP)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn--gold btn--full">Add Table to Floorplan</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="./js/seating-config.js"></script>
+    <script src="./js/app.js"></script>
+  </body>
+</html>
