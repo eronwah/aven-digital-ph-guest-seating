@@ -36,6 +36,10 @@
   --serif: 'Cormorant Garamond', Georgia, serif;
 }
 
+html, body, button, a, input, select, textarea {
+  touch-action: manipulation;
+}
+
 body {
   background: var(--bg);
   color: var(--ink);
