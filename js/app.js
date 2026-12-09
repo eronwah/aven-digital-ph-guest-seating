@@ -147,20 +147,25 @@
             ? 'status-badge--declined'
             : 'status-badge--pending';
 
+        const mobileSub = [g.group_side, g.dietary_or_note].filter(Boolean).join(' · ');
+
         return `
           <tr>
-            <td><strong>${escapeHtml(g.full_name)}</strong></td>
-            <td>${escapeHtml(g.group_side || '—')}</td>
-            <td><span class="status-badge ${stClass}">${escapeHtml(g.rsvp_status || 'PENDING')}</span></td>
-            <td>
+            <td class="cell-name">
+              <strong class="guest-name-text">${escapeHtml(g.full_name)}</strong>
+              ${mobileSub ? `<span class="guest-mobile-sub">${escapeHtml(mobileSub)}</span>` : ''}
+            </td>
+            <td class="cell-group">${escapeHtml(g.group_side || '—')}</td>
+            <td class="cell-rsvp"><span class="status-badge ${stClass}">${escapeHtml(g.rsvp_status || 'PENDING')}</span></td>
+            <td class="cell-table">
               ${
                 tName
                   ? `<span class="table-pill">${escapeHtml(tName)}</span>`
                   : `<span class="table-pill table-pill--empty">Unassigned</span>`
               }
             </td>
-            <td style="color:var(--muted)">${escapeHtml(g.dietary_or_note || '—')}</td>
-            <td style="text-align:right">
+            <td class="cell-note" style="color:var(--muted)">${escapeHtml(g.dietary_or_note || '—')}</td>
+            <td class="cell-actions" style="text-align:right">
               <div class="row-actions">
                 <button type="button" class="btn btn--ghost btn--xs" data-edit-guest="${escapeHtml(g.guest_id)}">Edit</button>
                 <button type="button" class="btn btn--ghost btn--xs" data-delete-guest="${escapeHtml(g.guest_id)}" style="color:var(--danger)">Delete</button>

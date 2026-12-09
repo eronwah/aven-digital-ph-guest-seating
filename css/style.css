@@ -1085,3 +1085,114 @@ button { background: none; border: none; cursor: pointer; }
   .input--select { width: 100%; }
   .tables-visual-grid { grid-template-columns: 1fr; }
 }
+
+
+/* ================================================================
+   COMPACT MOBILE GUEST LIST (<= 720px) — Zero Left/Right Scroll
+   Converts 6-column table into sleek 2x2 grid rows
+   ================================================================ */
+.guest-mobile-sub {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .table-wrap {
+    overflow-x: hidden;
+    border-radius: 16px;
+  }
+
+  .guest-table {
+    min-width: 0;
+    width: 100%;
+    display: block;
+  }
+
+  .guest-table thead {
+    display: none;
+  }
+
+  .guest-table tbody {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .guest-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'name rsvp'
+      'table actions';
+    align-items: center;
+    gap: 0.45rem 0.65rem;
+    padding: 0.78rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .guest-table tr:last-child {
+    border-bottom: none;
+  }
+
+  .guest-table td {
+    display: block;
+    padding: 0;
+    border: none;
+    min-width: 0;
+  }
+
+  .guest-table .cell-group,
+  .guest-table .cell-note {
+    display: none;
+  }
+
+  .guest-table .cell-name {
+    grid-area: name;
+  }
+
+  .guest-name-text {
+    display: block;
+    font-size: 0.88rem;
+    line-height: 1.28;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .guest-mobile-sub {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 0.12rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .guest-table .cell-rsvp {
+    grid-area: rsvp;
+    justify-self: end;
+    align-self: start;
+  }
+
+  .guest-table .cell-table {
+    grid-area: table;
+  }
+
+  .guest-table .cell-table .table-pill {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.58rem;
+  }
+
+  .guest-table .cell-actions {
+    grid-area: actions;
+    justify-self: end;
+  }
+
+  .status-badge {
+    font-size: 0.62rem;
+    padding: 0.18rem 0.52rem;
+  }
+}
