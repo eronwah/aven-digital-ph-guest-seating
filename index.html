@@ -8,6 +8,28 @@
       name="description"
       content="Minimalist white studio web app for wedding guest lists, visual round & long table seating arrangements, drag-and-drop seating, and reception check-in."
     />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" type="image/svg+xml" href="./assets/aven-digital-logo.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+
+    <!-- Open Graph / Social Link Preview (PNG + Business Name) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Aven Digital PH" />
+    <meta property="og:title" content="Guest &amp; Table Seating Studio — Aven Digital PH" />
+    <meta
+      property="og:description"
+      content="Interactive guest list, visual table seating arrangement, and reception check-in finder by Aven Digital PH."
+    />
+    <meta property="og:url" content="https://aven-digital-ph-guest-seating.vercel.app/" />
+    <meta property="og:image" content="https://aven-digital-ph-guest-seating.vercel.app/assets/og-share.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Aven Digital PH — Official Logo and Brand Card" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://aven-digital-ph-guest-seating.vercel.app/assets/og-share.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -24,7 +46,15 @@
       <div class="container topbar__inner">
         <div class="topbar__left">
           <a id="mainWebsiteLink" href="#" class="brand-back" title="Back to Aven Digital PH">
-            <span class="brand-emblem">A</span>
+            <img
+              src="./assets/aven-digital-logo.svg"
+              alt=""
+              class="brand-logo"
+              width="34"
+              height="25"
+              decoding="async"
+              aria-hidden="true"
+            />
             <span class="brand-text">
               <strong>AVEN DIGITAL PH</strong>
               <small>Seating Studio</small>
@@ -57,6 +87,28 @@
         </nav>
 
         <div class="topbar__right">
+          <span id="seatingSyncLoader" class="seating-sync-loader" role="status" aria-live="polite" hidden>
+            <svg viewBox="0 0 200 148" class="seating-sync-loader__svg" fill="none" aria-hidden="true">
+              <defs>
+                <path
+                  id="ad-seating-silhouette"
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M 14.86 135.29 L 76.15 12.71 L 84.49 12.71 L 111.736 67.201 L 132.198 53.687 L 137.615 61.89 L 116.164 76.057 L 139.626 122.982 A 51.46 51.46 0 0 0 123.85 22.54 L 103.165 22.54 L 98.25 12.71 L 123.85 12.71 A 61.29 61.29 0 0 1 123.85 135.29 L 76.07 135.29 L 76.07 115.226 L 85.9 108.734 L 85.9 125.46 L 123.85 125.46 A 51.46 51.46 0 0 0 129.707 125.126 L 107.902 81.514 L 26.478 135.29 Z M 80.32 26.351 L 34.335 118.32 L 103.474 72.658 Z"
+                />
+                <clipPath id="ad-seating-clip">
+                  <use href="#ad-seating-silhouette" />
+                </clipPath>
+              </defs>
+              <g clip-path="url(#ad-seating-clip)">
+                <path class="seating-draw-leg" pathLength="100" d="M 19.5 136 L 80.32 14.5 L 136.5 126.8" stroke="#C4A05C" stroke-width="14" stroke-linecap="square" stroke-linejoin="miter" />
+                <path class="seating-draw-bar" pathLength="100" d="M 18 135 L 137 57" stroke="#C4A05C" stroke-width="14" stroke-linecap="butt" />
+                <path class="seating-draw-d" pathLength="100" d="M 98 17.6 L 123.85 17.6 A 56.38 56.38 0 0 1 123.85 130.38 L 80.98 130.38 L 80.98 109" stroke="#C4A05C" stroke-width="14" stroke-linecap="butt" />
+              </g>
+              <use href="#ad-seating-silhouette" fill="#C4A05C" class="seating-draw-fill" />
+            </svg>
+            <span>Syncing&hellip;</span>
+          </span>
           <span id="syncStatusPill" class="sync-pill">Demo Mode</span>
           <button type="button" id="toggleFinderBtn" class="btn btn--outline btn--sm">
             Reception Guest Finder

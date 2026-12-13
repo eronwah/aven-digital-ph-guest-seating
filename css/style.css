@@ -156,6 +156,19 @@ button { background: none; border: none; cursor: pointer; }
   gap: 0.65rem;
 }
 
+.brand-logo {
+  width: 34px;
+  height: auto;
+  aspect-ratio: 200 / 148;
+  display: block;
+  flex-shrink: 0;
+  transition: opacity 180ms ease;
+}
+
+.brand-back:hover .brand-logo {
+  opacity: 0.84;
+}
+
 .brand-emblem {
   width: 34px;
   height: 34px;
@@ -226,6 +239,57 @@ button { background: none; border: none; cursor: pointer; }
   background: var(--bg);
   border: 1px solid var(--border);
   color: var(--muted);
+}
+
+.seating-sync-loader {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.26rem 0.68rem;
+  border-radius: var(--radius-pill);
+  background: rgba(196, 160, 92, 0.1);
+  border: 1px solid rgba(196, 160, 92, 0.36);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.seating-sync-loader__svg {
+  width: 20px;
+  height: 15px;
+  display: block;
+  flex-shrink: 0;
+}
+
+@keyframes seatingLoopLeg {
+  0%, 5% { stroke-dashoffset: 102; opacity: 1; }
+  38%, 84% { stroke-dashoffset: 0; opacity: 1; }
+  95%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes seatingLoopBar {
+  0%, 20% { stroke-dashoffset: 102; opacity: 1; }
+  52%, 84% { stroke-dashoffset: 0; opacity: 1; }
+  95%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes seatingLoopD {
+  0%, 32% { stroke-dashoffset: 102; opacity: 1; }
+  68%, 84% { stroke-dashoffset: 0; opacity: 1; }
+  95%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes seatingLoopFill {
+  0%, 60% { opacity: 0; }
+  74%, 86% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+.seating-draw-leg  { stroke-dasharray: 102; animation: seatingLoopLeg 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.seating-draw-bar  { stroke-dasharray: 102; animation: seatingLoopBar 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.seating-draw-d    { stroke-dasharray: 102; animation: seatingLoopD 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.seating-draw-fill { animation: seatingLoopFill 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .seating-draw-leg, .seating-draw-bar, .seating-draw-d { animation: none !important; stroke-dashoffset: 0 !important; }
+  .seating-draw-fill { animation: none !important; opacity: 1 !important; }
 }
 
 .sync-pill.is-live {

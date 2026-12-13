@@ -78,9 +78,17 @@
     };
   }
 
+  let activeSyncCount = 0;
+  function setSyncLoading(active) {
+    activeSyncCount = Math.max(0, activeSyncCount + (active ? 1 : -1));
+    const loader = $('seatingSyncLoader');
+    if (loader) loader.hidden = activeSyncCount === 0;
+  }
+
   async function postToGas(action, payload) {
     const url = (cfg.GAS_SEATING_URL || '').trim();
     if (!url) return null;
+    setSyncLoading(true);
     try {
       const res = await fetch(url, {
         method: 'POST',
@@ -91,6 +99,8 @@
     } catch (err) {
       showToast('Sync warning: saved locally, check Google Sheet connection.');
       return null;
+    } finally {
+      setSyncLoading(false);
     }
   }
 
@@ -650,6 +660,7 @@
 
     const gasUrl = (cfg.GAS_SEATING_URL || '').trim();
     if (gasUrl) {
+      setSyncLoading(true);
       try {
         const u = new URL(gasUrl);
         u.searchParams.set('appKey', cfg.APP_KEY || '');
@@ -666,7 +677,10 @@
           renderAll();
           return;
         }
-      } catch (_) {}
+      } catch (_) {
+      } finally {
+        setSyncLoading(false);
+      }
     }
 
     const local = loadLocal();
