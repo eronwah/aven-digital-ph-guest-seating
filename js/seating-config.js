@@ -16,10 +16,10 @@
     EVENT_SUBTITLE: 'The Glass Garden, Pasig · June 15, 2027',
     MAIN_WEBSITE_URL: isLocal
       ? '../Project-1-Main-Website/index.html'
-      : 'https://aven-digital-ph-website.vercel.app/',
+      : '/',
     WEDDING_DEMOS_URL: isLocal
       ? '../Project-2-Wedding-Invitations/index.html'
-      : 'https://aven-digital-ph-wedding-demos.vercel.app/',
+      : '/demos/',
     DEMO_SHEET_URL:
       'https://docs.google.com/spreadsheets/d/1gcMyIsiap-BFhdqdeE6y4_W5g9uYfpPeYIcAVSx2pLo/edit',
 
